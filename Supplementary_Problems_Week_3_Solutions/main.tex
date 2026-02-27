@@ -1,0 +1,1424 @@
+
+% MUST come early
+
+\RequirePackage{pdfmanagement-testphase}
+\DocumentMetadata{%
+tagging = on,
+testphase = {phase-III, title, math, table},
+pdfversion = 2.0,
+pdfstandard = ua-2,
+lang = en-US
+}
+\tagpdfsetup{math/alt/use}
+%\tagpdfsetup{math/alt/use}
+
+%\documentclass[12pt]{article}
+\documentclass[hidelinks]{homework}
+%\usepackage{accsupp} % for complying with the law
+
+
+
+
+\usepackage[document]{ragged2e}
+\usepackage{amsmath}
+\usepackage{amssymb} 
+\usepackage{amsfonts}
+%\usepackage[margin=1in]{geometry}
+\graphicspath{{.images}}
+\usepackage{comment}
+\usepackage{listings} % For including code
+\usepackage{xcolor} % For syntax highlighting
+\usepackage[dvipsnames]{xcolor}
+%\usepackage{tcolorbox}
+\usepackage{ulem} % For underlining customization
+\usepackage{tikz}
+\usepackage{float}
+\usepackage[siunitx, american]{circuitikz}
+\usepackage{cancel}
+\usepackage{enumitem}
+\usepackage{pdfcomment} % this is just something cool for adding hints
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage{comment}
+\usepackage{textcomp}
+
+%\usepackage{titling}
+%\usepackage{tagpdf}
+%\usepackage{accessibility}
+%\tagpdfsetup{activate,uncompress}
+
+%\newcommand{\coursename}{ECE 2054}
+%\title{Supplementary Problems Week 3}
+
+\lstdefinelanguage{MyMatlab}{
+  language=Matlab,
+  morecomment=[s][\color{ForestGreen}]{\%\{}{\%\}}, % block comment: %{ ... %}
+}
+
+\lstdefinestyle{mystyle}{
+    language=MyMatlab,
+    backgroundcolor=\color{white},   
+    commentstyle=\color{ForestGreen},
+    keywordstyle=\color{Plum},
+    numberstyle=\tiny\color{gray},
+    stringstyle=\color{Plum},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=none,                    
+    numbersep=5pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2,
+}
+
+\lstset{style=mystyle}
+
+% Problem numbering
+\newcounter{problem}
+\newcounter{alphabet}
+\renewcommand{\theproblem}{\arabic{problem}.}
+
+\newcounter{example}
+\renewcommand{\theexample}{Example 6.\arabic{example}}
+
+\newcommand{\example}{%
+  \refstepcounter{example}
+  \noindent{\theexample}\par\vspace{0.25em}%
+  \noindent{Solution:}
+}
+
+\setcounter{example}{6} % Start example at Problem 6.7
+
+\newcommand{\problem}[1][]{%
+  \refstepcounter{problem}%
+  \par
+  \tagstructbegin{tag=H2}
+  \noindent{\theproblem\ #1}
+  \tagstructend
+  \par\vspace{0.5em}%
+}
+
+\newenvironment{solutionblock}{%
+  \noindent\textbf{Solution:}\par\vspace{0.25em}%
+}{\vspace{1em}}
+
+\newcommand{\mesh}[4]{
+  \draw[->, thick,color=red] (#1,#2) arc[start angle=0, end angle=-350, radius=#3];
+  \node at (#1-0.5,#2) {\Large #4};
+}
+
+\setcounter{problem}{0} % Start at Problem 1
+\setcounter{alphabet}{1}
+
+\definecolor{circuitblue}{RGB}{120,180,255}
+
+%\title{\Large\bfseries Supplementary Problems Week 3\\[0.5em]
+%\normalsize ECE 2054}
+%\author{}
+%\date{}
+%\class{ECE 2054}
+%\title{Supplementary Problems Week 3}
+
+
+\class{ECE 2054}
+\title{Supplementary Problems Week 3 Solutions}
+\usepackage{alltt}
+\usepackage{tcolorbox}
+
+\newenvironment{taggedcode}
+{
+\par
+\tagstructbegin{tag=Code}
+\begin{tcolorbox}[
+    colback=gray!5,
+    colframe=black,
+    boxrule=0.5pt,
+    arc=2pt,
+    left=6pt,
+    right=6pt,
+    top=6pt,
+    bottom=6pt
+]
+\ttfamily\small
+\begin{alltt}
+}
+{
+\end{alltt}
+\end{tcolorbox}
+\tagstructend
+\par
+}
+
+%\usepackage{hyperref}
+% Set meta information.
+\hypersetup{%
+  pdftitle = {ECE 2054 Supplement Week 3},%
+pdfauthor = {Keenon Shields},%
+pdfsubject = {},%
+pdfkeywords = {},%
+pdfcreator = {LuaLaTeX with Hyperref},%
+pdfproducer = {LaTeX, hyperref},%
+pdflang = {en-US},%
+pdfdisplaydoctitle = true
+}
+
+
+
+
+
+\class{ECE 2054}
+%\author{Solution Credit: Keenon Shields}
+\title{Supplementary Problems Week 3 Solutions}
+
+\begin{document}
+\maketitle
+\makeatletter
+\renewcommand{\@makecaption}[2]{%
+  \vskip\abovecaptionskip
+  \sbox\@tempboxa{#2}%
+  \ifdim \wd\@tempboxa >\hsize
+    #2\par
+  \else
+    \global \@minipagefalse
+    \hb@xt@\hsize{\hfil\box\@tempboxa\hfil}%
+  \fi
+  \vskip\belowcaptionskip
+}
+\makeatother
+
+
+
+
+\textbf{NOTE}: These problems are provided for practice and conceptual reinforcement.
+\ctikzset{tripoles/mos style/arrows} 
+\vspace{1em}
+
+\problem[Simplify the circuit using series/parallel combinations. If not possible, explain why not.]
+\vspace{2em}
+
+\begin{figure}[H]
+\centering
+
+
+\begin{circuitikz}[american, voltage shift=0.5,scale=1.1,alt={Circuit with three top resistors of 35 ohm and 60 ohm and 55 ohm forming a chain between left and right nodes.
+A 20 V source connects from the left bottom node to the left top node.
+A 200 ohm resistor connects the middle top node to the bottom node.
+A 95 ohm resistor connects the right top node to the bottom node.
+The bottom nodes are connected together forming a common reference node.}]
+ 
+\draw (-1.5,-4.0) to[short,-*] (-1.5,-4.0) coordinate (X0);
+\draw (3.0,-4.0) to[short,-*] (3.0,-4.0) coordinate (X1);
+\draw (7.5,-4.0) to[short,-*] (7.5,-4.0) coordinate (X2);
+\draw (3.0,-9.0) to[short,-*] (3.0,-9.0) coordinate (X3);
+\draw (7.5,-0.75) to[R,l=35 \,\textohm] (-1.5,-0.75) ;
+\draw (X1) to[R,l=60 \,\textohm ] (X0) ;
+\draw (X2) to[R,l=55 \,\textohm] (X1) ;
+\draw (X0) to[voltage source,v_=\ ,l=20 V] (-1.5,-9.0) ;
+\draw (X2) to[R,l=95 \,\textohm] (7.5,-9.0) ;
+\draw (X1) to[R,l=200 \,\textohm] (X3) ;
+\draw (X0) to[short,-] (-1.5,-0.75) ;
+\draw (X2) to[short,-] (7.5,-0.75) ;
+\draw (X3) to[short,-] (-1.5,-9.0) ;
+\draw (7.5,-9.0) to[short,-] (X3) ;
+
+\end{circuitikz}
+\caption{\phantom{Circuit with three top resistors of 35 ohm and 60 ohm and 55 ohm forming a chain between left and right nodes.
+A 20 V source connects from the left bottom node to the left top node.
+A 200 ohm resistor connects the middle top node to the bottom node.
+A 95 ohm resistor connects the right top node to the bottom node.
+The bottom nodes are connected together forming a common reference node.}}
+
+\end{figure}
+
+\begin{solutionblock}
+No, it is not possible to simplify this circuit using series/parallel combinations because no elements in this circuit are in series or parallel. Two elements are in series if they share a single node that has no other connections. In order for elements to be in parallel, they must share two nodes. In the circuit, every node/junction has more than two elements connected to it, therefore nothing is in series or parallel.        
+\end{solutionblock}
+\newpage
+
+\vspace{1em}
+
+\problem[Calculate the current flowing through the 9 $\Omega$ resistor.]
+\vspace{2em}
+
+\begin{figure}[H]
+\centering
+
+\begin{circuitikz}[american, voltage shift=0.5,scale=1.1,alt={Circuit with parallel 6 amp current parallel 4 ohm parallel 12 amp current parallel 9 ohm parallel 2 ohm parallel 7 ohm parallel 5 amp current going down.}] 
+ 
+\draw (0.0,-1.25) to[short,-*] (0.0,-1.25) coordinate (X0);
+\draw (2.25,-1.25) to[short,-*] (2.25,-1.25) coordinate (X1);
+\draw (4.0,-1.25) to[short,-*] (4.0,-1.25) coordinate (X2);
+\draw (5.75,-1.25) to[short,-*] (5.75,-1.25) coordinate (X3);
+\draw (7.5,-1.25) to[short,-*] (7.5,-1.25) coordinate (X4);
+\draw (0.0,-4.75) to[short,-*] (0.0,-4.75) coordinate (X5);
+\draw (2.25,-4.75) to[short,-*] (2.25,-4.75) coordinate (X6);
+\draw (3.25,-4.75) to[short,-*] (3.25,-4.75) coordinate (X7);
+\draw (4.0,-4.75) to[short,-*] (4.0,-4.75) coordinate (X8);
+\draw (5.75,-4.75) to[short,-*] (5.75,-4.75) coordinate (X9);
+\draw (7.5,-4.75) to[short,-*] (7.5,-4.75) coordinate (X10);
+\draw (3.25,-5.5) node[ground] {} ;
+\draw (X6) to[current source,l_=12 A] (X1) ;
+\draw (9.5,-1.25) to[current source,l=5 A] (9.5,-4.75) ;
+\draw (-1.75,-4.75) to[current source,l=6 A] (-1.75,-1.25) ;
+\draw (X0) to[R,l=4 \,\textohm] (X5) ;
+\draw (X2) to[R,l=9 \,\textohm] (X8) ;
+\draw (X3) to[R,l=2 \,\textohm] (X9) ;
+\draw (X4) to[R,l=7 \,\textohm] (X10) ;
+\draw (X0) to[short,-] (-1.75,-1.25) ;
+\draw (X1) to[short,-] (X0) ;
+\draw (X2) to[short,-] (X1) ;
+\draw (X3) to[short,-] (X2) ;
+\draw (X4) to[short,-] (X3) ;
+\draw (9.5,-1.25) to[short,-] (X4) ;
+\draw (X5) to[short,-] (-1.75,-4.75) ;
+\draw (X6) to[short,-] (X5) ;
+\draw (X7) to[short,-] (X6) ;
+\draw (X8) to[short,-] (X7) ;
+\draw (X9) to[short,-] (X8) ;
+\draw (X10) to[short,-] (X9) ;
+\draw (9.5,-4.75) to[short,-] (X10) ;
+\draw (3.25,-5.5) to[short,-] (X7) ;
+
+\end{circuitikz}
+
+\caption{\phantom{Circuit with parallel 6 amp current parallel 4 ohm parallel 12 amp current parallel 9 ohm parallel 2 ohm parallel 7 ohm parallel 5 amp current going down.}}
+\end{figure}
+
+\begin{solutionblock}
+All elements are connected between the same two nodes, so they're all in parallel. The parallel current sources can be combined into a single equivalent current source equal to their sums (\textbf{polarity matters}). We have $i_{eq}=$ 6 + 12 - 5. 
+\begin{figure}[H]
+    \centering
+    \begin{circuitikz}[american, voltage shift=0.5,alt={Circuit with parallel 6 amp current parallel 4 ohm parallel 12 amp current parallel 9 ohm parallel 2 ohm parallel 7 ohm parallel 5 amp current going down.}] 
+ 
+\draw (0.0,-1.25) to[short,-*] (0.0,-1.25) coordinate (X0);
+\draw (2.25,-1.25) to[short,-*] (2.25,-1.25) coordinate (X1);
+\draw (4.5,-1.25) to[short,-*] (4.5,-1.25) coordinate (X2);
+\draw (0.0,-4.75) to[short,-*] (0.0,-4.75) coordinate (X3);
+\draw (2.25,-4.75) to[short,-*] (2.25,-4.75) coordinate (X4);
+\draw (3.25,-4.75) to[short,-*] (3.25,-4.75) coordinate (X5);
+\draw (4.5,-4.75) to[short,-*] (4.5,-4.75) coordinate (X6);
+\draw (3.25,-5.5) node[ground] {} ;
+\draw (-1.75,-4.75) to[current source,l=13 A] (-1.75,-1.25) ;
+\draw (X0) to[R,l=4 $\Omega$] (X3) ;
+\draw (X1) to[R,l=9 $\Omega$] (X4) ;
+\draw (X2) to[R,l=2 $\Omega$] (X6) ;
+\draw (6.75,-1.25) to[R,l=7 $\Omega$] (6.75,-4.75) ;
+\draw (X0) to[short,-] (-1.75,-1.25) ;
+\draw (X1) to[short,-] (X0) ;
+\draw (X2) to[short,-] (X1) ;
+\draw (6.75,-1.25) to[short,-] (X2) ;
+\draw (X3) to[short,-] (-1.75,-4.75) ;
+\draw (X4) to[short,-] (X3) ;
+\draw (X5) to[short,-] (X4) ;
+\draw (X6) to[short,-] (X5) ;
+\draw (6.75,-4.75) to[short,-] (X6) ;
+\draw (3.25,-5.5) to[short,-] (X5) ;
+
+\end{circuitikz}
+    \caption{\phantom{Circuit with paralell 4 ohm parallel 13 amp current parallel 9 ohm parallel 2 ohm parallel 7 ohm.}}
+\end{figure}
+By current division, which can only be performed on parallel elements, we take the parallel equivalent resistance, then divide it by the resistance of the resistor that we would like to find the current of and multiply it by the current source. 
+\begin{center}
+\[R_{eq}=\frac{1}{\frac{1}{9}+\frac{1}{4}+\frac{1}{2}+\frac{1}{7}} \approx 1\]
+\vspace{0.5em}
+$$i_{9\Omega}=13\times\frac{1}{9}=1.44\text{ A}$$
+\end{center}
+\end{solutionblock}
+
+\newpage
+
+\problem[Using nodal analysis, find \textit{v}\textsubscript{o} in the circuit.]
+\vspace{2em}
+
+
+
+\begin{figure}[H]
+\centering
+\begin{circuitikz}[american, voltage shift=0.5,alt={Circuit with 6 ohm resistor connected to 60 volt source and 20 ohm resistor at node and 6 ohm is series with 4 ohm and 4 ohm is parallel to unknown voltage vo with a 20 ohm in series with 60 volt and the 20 ohm connected to the 6 ohm and 60 V connected to dependent voltage source t times unknown voltage vo .}] 
+ 
+\draw (2.75,-3.25) to[short,-*] (2.75,-3.25) coordinate (X0);
+\draw (2.75,-7.75) to[short,-*] (2.75,-7.75) coordinate (X1);
+\draw (X0) to[R,l=6 \,\textohm] (-1.75,-3.25) ;
+\draw (7.25,-3.25) to[R,l=20 \,\textohm] (X0) ;
+\draw (2.75,-5.5) to[R,l=20 \,\textohm] (X1) ;
+\draw (X0) to[voltage source,v_=\ ,l=60 V] (2.75,-5.5) ;
+\draw (7.25,-3.25) to[american controlled voltage source,v_=\ ,l=5\textit{v}\textsubscript{o}] (7.25,-7.75) ;
+\draw (-1.75,-3.25) to[R,l=4 \,\textohm,v=\textit{v}\textsubscript{o}] (-1.75,-7.75) ;
+\draw (X1) to[short,-] (-1.75,-7.75) ;
+\draw (7.25,-7.75) to[short,-] (X1) ;
+
+\end{circuitikz}
+
+\caption{\phantom{Circuit with 6 ohm resistor connected to 60 volt source and 20 ohm resistor at node and 6 ohm is series with 4 ohm and 4 ohm is parallel to unknown voltage vo with a 20 ohm in series with 60 volt and the 20 ohm connected to the 6 ohm and 60 V connected to dependent voltage source t times unknown voltage vo .}}
+\end{figure}
+
+\begin{solutionblock}
+Another way to look at the circuit:
+\begin{figure}[H]
+    \centering
+    \begin{circuitikz}[american, voltage shift=0.5,alt={Circuit with 6 ohm resistor dropped down connected to 60 volt source and 20 ohm resistor at node and 6 ohm is series with 4 ohm and 4 ohm is parallel to unknown voltage vo with a 20 ohm in series with 60 volt and the 20 ohm dropped down connected to the 6 ohm and 60 V connected to dependent voltage source t times unknown voltage vo .}] 
+ 
+\draw (2.75,-3.25) to[short,-*] (2.75,-3.25) coordinate (X0);
+\draw (-1.75,-5.5) to[short,-*] (-1.75,-5.5) coordinate (X1);
+\draw (2.75,-7.75) to[short,-*] (2.75,-7.75) coordinate (X2);
+\draw (2.75,-8.25) node[ground] {} ;
+\draw (-1.75,-3.25) to[R,l=6 $\Omega$] (X1) ;
+\draw (7.25,-5.5) to[R,l=20 $\Omega$] (7.25,-3.25) ;
+\draw (2.75,-5.5) to[R,l=20 $\Omega$] (X2) ;
+\draw (X0) to[voltage source,v_=\ ,l=60 V] (2.75,-5.5) ;
+\draw (7.25,-5.5) to[american controlled voltage source,v_=\ ,l=5$v_o$] (7.25,-7.75) ;
+\draw (X1) to[R,l=4 $\Omega$, v= $v_o$,voltage shift=5] (-1.75,-7.75) ;
+\draw (X0) to[short,-] (-1.75,-3.25) ;
+\draw (7.25,-3.25) to[short,-] (X0) ;
+\draw (X1) to[short,-] (-2.75,-5.5) ;
+\draw (X2) to[short,-] (-1.75,-7.75) ;
+\draw (7.25,-7.75) to[short,-] (X2) ;
+\draw (2.75,-8.25) to[short,-] (X2) ;
+\draw (X0) node[above] {\textbf{$V_1$}} ;
+\end{circuitikz}   
+    \caption{\phantom{Circuit with 6 ohm resistor dropped down connected to 60 volt source and 20 ohm resistor at node and 6 ohm is series with 4 ohm and 4 ohm is parallel to unknown voltage vo with a 20 ohm in series with 60 volt and the 20 ohm dropped down connected to the 6 ohm and 60 V connected to dependent voltage source t times unknown voltage vo .}}
+\end{figure}
+\[V_1: \frac{V_1}{10}+\frac{V_1-60}{20}+\frac{V_1-5v_o}{20}=0\] 
+\vspace{0.5em}
+\[v_o: \frac{v_o-V_1}{6}+\frac{v_o}{4}=0 \] 
+
+Solving for $V_1$
+$$\Rightarrow V_1: \frac{V_1}{10}+\frac{V_1-60}{20}+\frac{V_1-5v_o}{20}=0\Rightarrow 20(\frac{V_1}{10}+\frac{V_1-60}{20}+\frac{V_1-5v_o}{20}=0) $$ 
+\vspace{0.5em}
+$$\Rightarrow 2V_1+V_1-60+V_1-5v_o=0$$ 
+\vspace{0.5em}
+\begin{equation}
+\Rightarrow 4V_1-5v_o=60
+\end{equation}
+Solving for $v_o$ 
+\[\Rightarrow v_o: 12(\frac{v_o-V_1}{6}+\frac{v_o}{4}=0) \Rightarrow 5v_o-2V_1=0\]  
+\begin{equation}
+\Rightarrow -2V_1+5v_o=0
+\end{equation}
+\vspace{1em}
+Combining 1 and 2 into a matrix 
+\begin{center}
+\[
+\begin{bmatrix}
+4 & -5 \\
+-2 & 5  \\
+\end{bmatrix}\begin{bmatrix}
+V_1 \\
+v_o
+\end{bmatrix}=\begin{bmatrix}
+60 \\   
+0 
+\end{bmatrix}
+\]    
+\end{center}
+\begin{center}
+\begin{taggedcode}
+A = [4 -5; -2 5];
+B = [60;0];
+Voltages = A \textbackslash B
+
+Output:
+
+Voltages =
+
+    30
+    12    
+\end{taggedcode}
+\end{center}
+\begin{center}
+$v_o=12$ V    
+\end{center}
+\end{solutionblock}
+\newpage
+
+
+\problem[Find the mesh currents using MATLAB.]
+\vspace{2em}
+
+\begin{figure}[H]
+\centering
+
+
+\begin{circuitikz}[american, voltage shift=0.5,alt={Circuit with multiple meshes from i1-i5 and 3 mili amp current source and a 12 volt voltage source. 8k ohm and 3 k ohm resistors in middle branch and the 4k ohm resistor connected to both the 8k and 3k and 1k ohm at junction. 3k is connected to ground. 12 volt connected to 1k and 6k and 2k. 2k is connected to 3 mili amp current source and 8k ohm resistor and a 4k ohm resistor.}] 
+ 
+\draw (-1.5,-4.0) to[short,-*] (-1.5,-4.0) coordinate (X0);
+\draw (2.5,-4.0) to[short,-*] (2.5,-4.0) coordinate (X1);
+\draw (6.75,-4.0) to[short,-*] (6.75,-4.0) coordinate (X2);
+\draw (-1.5,-7.25) to[short,-*] (-1.5,-7.25) coordinate (X3);
+\draw (2.5,-7.25) to[short,-*] (2.5,-7.25) coordinate (X4);
+\draw (6.75,-7.25) to[short,-*] (6.75,-7.25) coordinate (X5);
+\draw (2.5,-10.5) to[short,-*] (2.5,-10.5) coordinate (X6);
+\draw (2.5,-11.25) node[ground] {} ;
+\draw (6.75,-0.75) to[R,l=2 k\textohm] (-1.5,-0.75) ;
+\draw (X1) to[R,l=6 k\textohm] (X0) ;
+\draw (X1) to[R,l=8 k\textohm] (X4) ;
+\draw (X2) to[R,l=8 k\textohm] (X1) ;
+\draw (X3) to[R,l=1 k\textohm] (X4) ;
+\draw (X5) to[R,l=4 k\textohm] (X4) ;
+\draw (X4) to[R,l=3 k\textohm] (X6) ;
+\draw (X3) to[voltage source,v_=\ ,l_=12 V] (-1.5,-10.5) ;
+\draw (X5) to[current source,l_=3 mA] (X2) ;
+\draw (X0) to[short,-] (-1.5,-0.75) ;
+\draw (X2) to[short,-] (6.75,-0.75) ;
+\draw (X3) to[short,-] (X0) ;
+\draw (X6) to[short,-] (-1.5,-10.5) ;
+\draw (6.75,-10.5) to[short,-] (X5) ;
+\draw (6.75,-10.5) to[short,-] (X6) ;
+\draw (2.5,-11.25) to[short,-] (X6) ;
+\mesh{1.3}{-9}{0.65}{\textit{i}\textsubscript{1}}
+\mesh{5.3}{-9}{0.65}{\textit{i}\textsubscript{2}}
+\mesh{1.3}{-5.6}{0.65}{\textit{i}\textsubscript{3}}
+\mesh{5.3}{-5.6}{0.65}{\textit{i}\textsubscript{4}}
+\mesh{3.3}{-2.6}{0.65}{\textit{i}\textsubscript{5}}
+\end{circuitikz}
+
+\caption{\phantom{Circuit with multiple meshes from i1-i5 and 3 mili amp current source and a 12 volt voltage source. 8k ohm and 3 k ohm resistors in middle branch and the 4k ohm resistor connected to both the 8k and 3k and 1k ohm at junction. 3k is connected to ground. 12 volt connected to 1k and 6k and 2k. 2k is connected to 3 mili amp current source and 8k ohm resistor and a 4k ohm resistor.}}
+
+\end{figure}
+
+\begin{solutionblock}
+\begin{center}
+$$i_1: 10^3(i_1-i_3)+3\times10^3(i_1-i_2)-12=0$$ 
+\vspace{1em}
+\begin{equation}
+\Rightarrow i_1: 4000i_1-3000i_2-1000i_3+0i_4+0i_5=12    
+\end{equation}
+\vspace{1em}
+$$i_2:3\times10^3(i_2-i_1)+4\times10^3(i_2-i_4)=0$$ 
+\vspace{1em}
+\begin{equation}
+\Rightarrow i_2:-3000i_1+7000i_2+0i_3-4000i_4+0i_5=0    
+\end{equation} 
+\vspace{1em}
+$$i_3:10^3(i_3-i_1)+8\times10^3(i_3-i_4)+6\times10^3(i_3-i_5)=0$$ 
+\vspace{1em}
+\begin{equation}
+\Rightarrow i_3:-1000i_1+0i_2+15000i_3-8000i_4-6000i_5=0
+\end{equation}
+\vspace{1em}
+$$i_4:8\times10^3(i_4-i_5)-3\times10^{-3}+4\times10^3(i_4-i_2)+8\times10^3(i_4-i_3)=0$$
+\vspace{1em}
+\begin{equation}
+\Rightarrow i_4:0i_1-4000i_2-8000i_3+20000i_4-8000i_5=3\times10^{-3}
+\end{equation} 
+\vspace{1em}
+
+$$i_5:2\times10^3i_5+8\times10^3(i_5-i_4)+6\times10^3(i_5-i_3)=0$$ 
+\vspace{1em}
+\begin{equation}
+\Rightarrow i_5:0i_1+0i_2-6000i_3-8000i_4+16000i_5=0    
+\end{equation}
+\end{center}
+\vspace{1em}
+Combining 3, 4, 5, 6, and 7 into a matrix and applying a $10^{-3}$ scaling factor to the coefficients
+\vspace{1em}
+\[
+\begin{bmatrix}
+4 & -3& -1 & 0 & 0  \\
+-3 & 7 & 0 & -4 & 0   \\
+-1 & 0 & 15 & -8 & -6  \\
+0 & -4 & -8& 20 & -8  \\
+0 & 0 & -6 & -8 & 16  
+\end{bmatrix}\begin{bmatrix}
+i_1 \\ i_2 \\ i_3 \\ i_4 \\ i_5
+\end{bmatrix}=\begin{bmatrix}
+12\times 10^{-3} \\ 0 \\ 0 \\ 3\times10^{-6} \\ 0   
+\end{bmatrix}
+\]
+\begin{taggedcode}
+A = [4 -3 -1 0 0; -3 7 0 -4 0; -1 0 15 -8 -6; 0 -4 -8 20 -8; 0 0 -6 -8 16];
+B = [12e-3; 0; 0; 3e-6; 0];
+Currents = A \textbackslash B
+
+Output:
+Currents =
+
+    0.0113
+    0.0088
+    0.0068
+    0.0069
+    0.0060
+\end{taggedcode}    
+\end{solutionblock}
+
+\newpage
+
+
+
+
+
+
+% New Problem 
+\problem[Determine the current through the \SI{10}{\kilo\ohm} resistor in the circuit using mesh analysis.]
+\vspace{1em}
+
+\begin{figure}[H]
+
+\centering
+\begin{circuitikz}[american, voltage shift=0.5,alt={Circuit with multiple meshes from i1-i5 and 3 mili amp current source and a 12 volt voltage source. 8k ohm and 3 k ohm resistors in middle branch and the 4k ohm resistor connected to both the 8k and 3k and 1k ohm at junction. 3k is connected to ground. 12 volt connected to 1k and 6k and 2k. 2k is connected to 3 mili amp current source and 8k ohm resistor and a 4k ohm resistor.}] 
+ 
+\draw (-1.5,-4.0) to[short,-*] (-1.5,-4.0) coordinate (X0);
+\draw (2.0,-4.0) to[short,-*] (2.0,-4.0) coordinate (X1);
+\draw (4.75,-4.0) to[short,-*] (4.75,-4.0) coordinate (X2);
+\draw (7.5,-4.0) to[short,-*] (7.5,-4.0) coordinate (X3);
+\draw (2.0,-10.5) to[short,-*] (2.0,-10.5) coordinate (X4);
+\draw (2.5,-10.5) to[short,-*] (2.5,-10.5) coordinate (X5);
+\draw (4.75,-10.5) to[short,-*] (4.75,-10.5) coordinate (X6);
+\draw (2.5,-11.25) node[ground] {} ;
+\draw (7.5,-0.75) to[R,l=3 k\textohm] (-1.5,-0.75) ;
+\draw (X1) to[R,l=4 k\textohm] (X0) ;
+\draw (X1) to[R,l=1 k\textohm] (2.0,-7.0) ;
+\draw (X2) to[R,l=2 k\textohm] (X1) ;
+\draw (X2) to[R,l=5 k\textohm] (X3) ;
+\draw (X6) to[R,l=10 k\textohm] (X2) ;
+\draw (X0) to[voltage source,v_=\ ,l_=6 V] (-1.5,-10.5) ;
+\draw (2.0,-7.0) to[voltage source,v_=\ ,l=4 V] (X4) ;
+\draw (X3) to[voltage source,v_=\ ,l=3 V] (7.5,-10.5) ;
+\draw (X0) to[short,-] (-1.5,-0.75) ;
+\draw (X3) to[short,-] (7.5,-0.75) ;
+\draw (X4) to[short,-] (-1.5,-10.5) ;
+\draw (X5) to[short,-] (X4) ;
+\draw (X6) to[short,-] (X5) ;
+\draw (7.5,-10.5) to[short,-] (X6) ;
+\draw (2.5,-11.25) to[short,-] (X5) ;
+
+\end{circuitikz}
+
+
+
+\end{figure}
+
+
+
+\begin{solutionblock}
+\begin{center}
+    
+
+    \begin{circuitikz}[american, voltage shift=0.5,scale=0.99,alt={Circuit with multiple meshes from i1-i5 and 3 mili amp current source and a 12 volt voltage source. 8k ohm and 3 k ohm resistors in middle branch and the 4k ohm resistor connected to both the 8k and 3k and 1k ohm at junction. 3k is connected to ground. 12 volt connected to 1k and 6k and 2k. 2k is connected to 3 mili amp current source and 8k ohm resistor and a 4k ohm resistor.}] 
+ 
+\draw (-1.5,-4.0) to[short,-*] (-1.5,-4.0) coordinate (X0);
+\draw (2.0,-4.0) to[short,-*] (2.0,-4.0) coordinate (X1);
+\draw (4.75,-4.0) to[short,-*] (4.75,-4.0) coordinate (X2);
+\draw (7.5,-4.0) to[short,-*] (7.5,-4.0) coordinate (X3);
+\draw (2.0,-10.5) to[short,-*] (2.0,-10.5) coordinate (X4);
+\draw (2.5,-10.5) to[short,-*] (2.5,-10.5) coordinate (X5);
+\draw (4.75,-10.5) to[short,-*] (4.75,-10.5) coordinate (X6);
+\draw (2.5,-11.25) node[ground] {} ;
+\draw (7.5,-0.75) to[R,l=3 k$\Omega$] (-1.5,-0.75) ;
+\draw (X1) to[R,l=4 k$\Omega$] (X0) ;
+\draw (X1) to[R,l=1 k$\Omega$] (2.0,-7.0) ;
+\draw (X2) to[R,l=2 k$\Omega$] (X1) ;
+\draw (X2) to[R,l=5 k$\Omega$] (X3) ;
+\draw (X6) to[R,l=10 k$\Omega$] (X2) ;
+\draw (X0) to[voltage source,v_=\ ,l_=6 V] (-1.5,-10.5) ;
+\draw (2.0,-7.0) to[voltage source,v_=\ ,l_=4 V] (X4) ;
+\draw (X3) to[voltage source,v_=\ ,l=3 V] (7.5,-10.5) ;
+\draw (X0) to[short,-] (-1.5,-0.75) ;
+\draw (X3) to[short,-] (7.5,-0.75) ;
+\draw (X4) to[short,-] (-1.5,-10.5) ;
+\draw (X5) to[short,-] (X4) ;
+\draw (X6) to[short,-] (X5) ;
+\draw (7.5,-10.5) to[short,-] (X6) ;
+\draw (2.5,-11.25) to[short,-] (X5) ;
+\mesh{0.7}{-6}{0.65}{$i_1$}
+\mesh{4.3}{-9}{0.65}{$i_2$}
+\mesh{7}{-5.6}{0.65}{$i_3$}
+\mesh{4}{-2.6}{0.65}{$i_4$}
+\end{circuitikz}  
+\end{center}
+\begin{center}
+$$i_1: 5000i_1-1000i_2-0i_3-4000i_4+4-6=0$$ 
+\vspace{1em}
+\begin{equation}
+\Rightarrow i_1: 5000i_1-1000i_2+0i_3-4000i_4=
+2\end{equation} 
+\vspace{1em}
+$$ i_2: -4-1000i_1+13000i_2-10000i_3-2000i_4=0$$
+
+\begin{equation}
+\Rightarrow i_2: -1000i_1+13000i_2-10000i_3-2000i_4=4
+\end{equation}
+\vspace{1em}
+\begin{equation}
+i_3: 0i_1-10000i_2+15000i_3-5000i_4=-3
+\end{equation} 
+\vspace{1em}
+\begin{equation}
+i_4: -4000i_1-2000i_2-5000i_3+14000i_4=0
+\end{equation}
+\end{center}
+\vspace{1em}
+Combining 8, 9, 10, \& 11 into a matrix and applying a $10^{-3}$ scaling factor to the coefficients
+\vspace{1em}
+\[
+\begin{bmatrix}
+5 & -1 & 0 & -4 \\
+-1 & 13 & -10 & -2  \\
+0 & -10 & 15 & -5  \\
+-4 & -2 & -5 & 14  
+\end{bmatrix}\begin{bmatrix}
+    i_1 \\ i_2 \\ i_3 \\ i_4
+\end{bmatrix}=\begin{bmatrix}
+ 2\times10^{-3}\\ 4\times10^{-3} \\-3\times10^{-3} \\0
+\end{bmatrix}
+\]
+\begin{taggedcode}
+A = [5 -1 0 -4; -1 13 -10 -2; 0 -10 15 -5; -4 -2 -5 14];
+B = [2e-3; 4e-3;-3e-3; 0];
+
+Currents = A \textbackslash B
+
+Output :
+Currents =
+
+    0.0015
+    0.0014
+    0.0011
+    0.0010
+\end{taggedcode}
+We see that $i_2=1.4$ mA and $i_3=1.1$ mA. The direction $i_2$ flows into the 10k ohm resistor matches the direction we drew our mesh currents, but the current $i_3$ flows into the 10k ohm resistor the opposite way, so the current flowing through the 10k ohm resistor is represented by $i_{10k \Omega} =i_2-i_3=0.3$ mA.
+\begin{center}
+    $i_{10k \Omega}= 0.3$ mA
+\end{center}
+\end{solutionblock}
+\newpage
+
+
+
+
+
+\problem[Determine \textit{v}\textsubscript{1} and \textit{v}\textsubscript{2} in the circuit.]
+\vspace{2em}
+
+\begin{figure}[H]
+\centering
+
+\begin{circuitikz}[american, voltage shift=0.5,alt={circuit with 2 ohm resistor at top and unknown v1 parallel. the 2 ohm is connected to a junction on the right with a 2 ohm resistor and another 2 ohm resistor that is connected to the bottom of circuit and has unkknown voltage v2 parallel to it. The 6 ohm resistor is connected to the bottom and also connected to a junction that connects the 2 ohm resistor in the middle to another 2 ohm resistor. The left 2 ohm resistor that is connected to the top 2 ohm resistor is connected to a 15 V voltage source.}] 
+ 
+\draw (-1.5,-4.0) to[short,-*] (-1.5,-4.0) coordinate (X0);
+\draw (3.0,-4.0) to[short,-*] (3.0,-4.0) coordinate (X1);
+\draw (7.5,-4.0) to[short,-*] (7.5,-4.0) coordinate (X2);
+\draw (3.0,-9.0) to[short,-*] (3.0,-9.0) coordinate (X3);
+\draw (7.5,-0.75) to[R,l=2 \,\textohm, v_=\textcolor{purple}{\textit{v}\textsubscript{1}}] (-1.5,-0.75) ;
+\draw (X1) to[R,l=2 \,\textohm] (X0) ;
+\draw (X2) to[R,l=2 \,\textohm] (X1) ;
+\draw (X0) to[voltage source,v_=\ ,l_=15 V] (-1.5,-9.0) ;
+\draw (X2) to[R,l=2 \,\textohm,v=\textcolor{purple}{\textit{v}\textsubscript{2}}] (7.5,-9.0) ;
+\draw (X1) to[R,l=6 \,\textohm] (X3) ;
+\draw (X0) to[short,-] (-1.5,-0.75) ;
+\draw (X2) to[short,-] (7.5,-0.75) ;
+\draw (X3) to[short,-] (-1.5,-9.0) ;
+\draw (7.5,-9.0) to[short,-] (X3) ;
+
+\end{circuitikz}
+
+\caption{\phantom{circuit with 2 ohm resistor at top and unknown v1 parallel. the 2 ohm is connected to a junction on the right with a 2 ohm resistor and another 2 ohm resistor that is connected to the bottom of circuit and has unkknown voltage v2 parallel to it. The 6 ohm resistor is connected to the bottom and also connected to a junction that connects the 2 ohm resistor in the middle to another 2 ohm resistor. The left 2 ohm resistor that is connected to the top 2 ohm resistor is connected to a 15 V voltage source.}}
+
+\end{figure}
+
+
+
+
+\begin{solutionblock}
+Both nodal and mesh analysis work here, but mesh analysis is easier.
+
+\begin{figure}[H]
+    \centering
+    \begin{circuitikz}[american, voltage shift=0.5,alt={circuit with unknown ix going into 10 ohm resistor at top connected to a node with current 3 amp going in and controlled current vx divided by 4  going in and 5 ohm resistor connected. the 5 ohm resistor is connected to controlled voltage source 4 times ix and a node connected to the 2 ohm resistor at the bottom with vx parallel to it. The 50 V voltage source is connected to the 10 ohm resistor and connected to the bottom of circuit.}] 
+ 
+\draw (-1.5,-4.0) to[short,-*] (-1.5,-4.0) coordinate (X0);
+\draw (3.0,-4.0) to[short,-*] (3.0,-4.0) coordinate (X1);
+\draw (7.5,-4.0) to[short,-*] (7.5,-4.0) coordinate (X2);
+\draw (3.0,-9.0) to[short,-*] (3.0,-9.0) coordinate (X3);
+\draw (7.5,-0.75) to[R,l=2 $\Omega$, v_=$\textcolor{purple}{v_1}$] (-1.5,-0.75) ;
+\draw (X1) to[R,l=2 $\Omega$] (X0) ;
+
+\draw (X2) to[R,l=2 $\Omega$] (X1) ;
+
+\draw (X0) to[voltage source,v_=\ ,l=15 V] (-1.5,-9.0) ;
+\draw (X2) to[R,l=2 $\Omega$,v=$\textcolor{purple}{v_2}$] (7.5,-9.0) ;
+\draw (X1) to[R,l=6 $\Omega$] (X3) ;
+\draw (X0) to[short,-] (-1.5,-0.75) ;
+
+\draw (X2) to[short,-] (7.5,-0.75) ;
+\draw (X3) to[short,-] (-1.5,-9.0) ;
+\draw (X3) node[ground] {} ;
+\draw (7.5,-9.0) to[short,-] (X3) ;
+\mesh{2}{-6.5}{0.65}{$i_1$}
+\mesh{6}{-6.6}{0.65}{$i_3$}
+\mesh{3.5}{-2.6}{0.65}{$i_2$}
+\end{circuitikz}
+    \caption{\phantom{circuit with unknown ix going into 10 ohm resistor at top connected to a node with current 3 amp going in and controlled current vx divided by 4  going in and 5 ohm resistor connected. the 5 ohm resistor is connected to controlled voltage source 4 times ix and a node connected to the 2 ohm resistor at the bottom with vx parallel to it. The 50 V voltage source is connected to the 10 ohm resistor and connected to the bottom of circuit.}}
+\end{figure}
+\begin{center}
+\begin{equation}
+i_1: 8i_1-2i_2-6i_3=15
+\end{equation} 
+\vspace{1em}
+\begin{equation}
+i_2: -2i_1+6i_2-2i_3=0
+\end{equation} 
+\vspace{1em}
+\begin{equation}
+i_3:-6i_1-2i_2+10i_3=0
+\end{equation} 
+\vspace{1em}
+\end{center}
+Combining 12, 13, \& 14 
+\begin{center}
+\[
+\begin{bmatrix}
+8 & -2 & -6  \\
+-2 & 6 & -2  \\
+-6 & -2 & 10 
+\end{bmatrix}\begin{bmatrix}
+    i_1 \\ i_2 \\ i_3
+\end{bmatrix}=\begin{bmatrix}
+    15 \\
+    0 \\
+    0
+\end{bmatrix}
+\]
+\end{center}
+\begin{taggedcode}
+    
+
+A = [8 -2 -6; -2 6 -2; -6 -2 10];
+B = [15;0;0];
+
+Currents = A \textbackslash B
+
+Output :
+Currents =
+
+    5.8333
+    3.3333
+    4.1667
+\end{taggedcode}
+We see that $i_2=3.33$ A and $i_3= 4.167$ A. Using Ohm's law, $v_2= i_3\times2= 4.167\times 2=8.334$ V. We can use Ohm's law for $v_1$ but since the current flows into the negative reference polarity of $v_1$, we have to negate the result. $v_1 = -(i_2 \times 2)= -(3.333  \times 2)= -6.666$ V. \\
+\vspace{1em}
+\begin{center}
+    $v_1=-6.666$V, $v_2=8.334$ V
+\end{center}    
+\end{solutionblock}
+
+
+
+
+
+% next problem
+
+
+
+\newpage
+\problem[Find $v_x$ and $i_x$ in the circuit.]
+\vspace{2em}
+
+\begin{figure}[H]
+
+\begin{circuitikz}[american, voltage shift=0.5,alt={circuit with unknown ix going into 10 ohm resistor at top connected to a node with current 3 amp going in and controlled current vx divided by 4  going in and 5 ohm resistor connected. the 5 ohm resistor is connected to controlled voltage source 4 times ix and a node connected to the 2 ohm resistor at the bottom with vx parallel to it. The 50 V voltage source is connected to the 10 ohm resistor and connected to the bottom of circuit.}] 
+ 
+\draw (1.5,1.0) to[short,-*] (1.5,1.0) coordinate (X0);
+\draw (4.75,1.0) to[short,-*] (4.75,1.0) coordinate (X1);
+\draw (3.25,-2.25) to[short,-*] (3.25,-2.25) coordinate (X2);
+\draw (3.25,-5.25) to[short,-*] (3.25,-5.25) coordinate (X3);
+\draw (X0) to[R,l=10 \,\textohm,f_<=\textit{i}\textsubscript{x}] (-2.5,1.0) ;
+\draw (-2.5,1.0) to[voltage source,v_=\ ,l_=50 V] (-2.5,-5.25) ;
+\draw (1.5,-2.25) to[current source,l=3 A] (X0) ;
+\draw (X2) to[R,l=2 \,\textohm, v=\textit{v}\textsubscript{x}] (X3) ;
+\draw (4.75,-2.25) to[american controlled current source,l_=\textit{v}\textsubscript{x}/4] (X1) ;
+\draw (7.75,1.0) to[R,l=5 \,\textohm] (7.75,-2.0) ;
+\draw (7.75,-2.0) to[american controlled voltage source,l_=4\textit{i}\textsubscript{x}] (7.75,-5.25) ;
+\draw (X1) to[short,-] (X0) ;
+\draw (7.75,1.0) to[short,-] (X1) ;
+\draw (X2) to[short,-] (1.5,-2.25) ;
+\draw (4.75,-2.25) to[short,-] (X2) ;
+\draw (X3) to[short,-] (-2.5,-5.25) ;
+\draw (X3) to[short,-] (7.75,-5.25) ;
+\draw (7.75,-5.25) to[short,-] (X3) ;
+
+\end{circuitikz}
+
+\caption{\phantom{circuit with unknown ix going into 10 ohm resistor at top connected to a node with current 3 amp going in and controlled current vx divided by 4  going in and 5 ohm resistor connected. the 5 ohm resistor is connected to controlled voltage source 4 times ix and a node connected to the 2 ohm resistor at the bottom with vx parallel to it. The 50 V voltage source is connected to the 10 ohm resistor and connected to the bottom of circuit.}}
+
+\end{figure}
+
+\begin{solutionblock}
+We can sum current sources if and only if they’re in parallel. We choose to use nodal analysis here to avoid supermesh analysis. Current flows from a high potential to a low potential, so we represent that by $\frac{V_{from}-V_{to}}{R}$ using Ohm's law.
+\begin{figure}[H]
+    \centering
+    \begin{circuitikz}[american, voltage shift=0.5,alt={circuit with unknown ix going into 10 ohm resistor at top connected to a node with current 3 amp going in and controlled current vx divided by 4  going in and 5 ohm resistor connected. the 5 ohm resistor is connected to controlled voltage source 4 times ix and a node connected to the 2 ohm resistor at the bottom with vx parallel to it. The 50 V voltage source is connected to the 10 ohm resistor and connected to the bottom of circuit. The difference betwee above and this one is the currents are summed together.}] 
+ 
+\draw (3.25,1.0) to[short,-*] (3.25,1.0) coordinate (X0);
+\draw (3.25,-5.25) to[short,-*] (3.25,-5.25) coordinate (X1);
+\draw (3.25,-2.25) to[short,-*] (3.25,-2.25) coordinate (X2);
+\draw[->] 
+  ($(X0)!0.1!(7.75,1.0) + (0,0.25)$) -- ($(X0)!0.5!(7.75,1.0) + (0,0.25)$)
+  node[midway,above] {$i_2$}; 
+  \draw[->] 
+  ($(-2.5,1.0)!0.65!(X0) + (0,0.25)$) -- ($(-2.5,1.0)!0.9!(X0)+ (0,0.25)$)
+  node[midway,above] {$i_x$}; 
+\draw (-2.5,1.0) to[R,l=10 $\Omega$,v=\ ] (X0) ;
+\draw (X0) node[above] {$V_1$} ;
+\draw (-2.5,1.0) to[voltage source,v_=\ ,l=50 V] (-2.5,-5.25) ;
+\draw (3.25,-2.25) to[R,l=2 $\Omega$, v=$v_x$,voltage shift=10] (X1) ;
+\draw (7.75,1.0) to[R,l=5 $\Omega$] (7.75,-2.0) ;
+\draw (7.75,-2.0) to[american controlled voltage source,v_=\ ,l=4$i_x$] (7.75,-5.25) ;
+\draw (3.25,-2.25) to[current source,l=$3 + v_x/4$] (X0) ;
+\draw (7.75,1.0) to[short,-] (X0) ;
+\draw (X1) to[short,-] (-2.5,-5.25) ;
+\draw (7.75,-5.25) to[short,-] (X1) ;
+\draw (X1) to[short,-*] (3.25,-6.25);
+\draw (3.25,-6.25) node[ground] {};
+\draw (X2) to[short,-] (2.25,-2.25) ;
+\draw[->] 
+  ($(X2)!0.1!(X1) + (-0.4,0)$) -- ($(X2)!0.5!(X1)+ (-0.4,0)$)
+  node[midway,left] {$i_3$}; 
+\end{circuitikz}
+    \caption{\phantom{circuit with unknown ix going into 10 ohm resistor at top connected to a node with current 3 amp going in and controlled current vx divided by 4  going in and 5 ohm resistor connected. the 5 ohm resistor is connected to controlled voltage source 4 times ix and a node connected to the 2 ohm resistor at the bottom with vx parallel to it. The 50 V voltage source is connected to the 10 ohm resistor and connected to the bottom of circuit. The difference betwee above and this one is the currents are summed together. }}
+\end{figure}
+\begin{center}
+$$v_x: 3+\frac{v_x}{4}+i_3=0\Rightarrow 3 +\frac{v_x}{4}+\frac{v_x}{2}=0$$ \vspace{1em}
+$$\Rightarrow\frac{3}{4}v_x=-3\Rightarrow v_x=-4\text{ V}$$
+$$V_1:i_2 -i_x-3-\frac{v_x}{4}|_{v_x=-4}=0\Rightarrow i_2=i_x+2$$ 
+\vspace{1em}
+$$\Rightarrow \frac{V_1-4i_x}{5}=i_x+2 \Rightarrow \space \space\frac{V_1}{5}-\frac{4}{5}i_x=i_x+2\Rightarrow \space\space\frac{V_1}{5}=\frac{9}{5}i_x+2$$ 
+\vspace{1em}
+$$\Rightarrow 5(\frac{V_1}{5}=\frac{9}{5}i_x+2) \Rightarrow V_1=9i_x+10 \Rightarrow V_1 =9\frac{50-V_1}{10}+10$$ 
+\vspace{1em}
+$$\Rightarrow \frac{10}{9}(V_1 =9\frac{50-V_1}{10}+10) \Rightarrow \frac{10}{9}V_1=50-V_1+\frac{100}{9} \Rightarrow \frac{19}{9}V_1\approx61.1 $$
+\vspace{1em}
+$$\Rightarrow V_1 \approx 29 \text{ V}$$
+\end{center}
+\vspace{1em}
+Plugging the result back into $i_x$, we see that $$i_x=\frac{50-29}{10}\approx 2.1\text{ A}$$
+\vspace{1em}
+\begin{center}
+ $$v_x=-4\text{ V, } i_x= 2.1 \text{ A}$$
+\end{center}
+\end{solutionblock}  
+\newpage
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% Start of Problem 5
+
+
+\problem[Using \textbf{mesh} analysis, find the value of the current \textit{i} in the circuit.]
+\vspace{2em}
+
+\begin{figure}[H]
+
+\centering
+
+\begin{circuitikz}[american, voltage shift=0.5,alt={Circuit with four ohm resistor connected to eight ohm resistor that is connected to four amp current source on top. The two ohm resistor is connected to four amp current source which is connected to six ohm resistor which is connected to a three ohm resistor. The thirty volt voltage source is connected to a two ohm resistor and a four ohm resistor. The two ohm resistor and a six ohm resistor is connected to a three ohm resistor. six ohm resistor is connected to a one ohm resistor.}] 
+ 
+\draw (3.0,2.0) to[short,-*] (3.0,2.0) coordinate (X0);
+\draw (-1.5,-1.75) to[short,-*] (-1.5,-1.75) coordinate (X1);
+\draw (3.0,-1.75) to[short,-*] (3.0,-1.75) coordinate (X2);
+\draw (7.5,-1.75) to[short,-*] (7.5,-1.75) coordinate (X3);
+\draw (3.0,-6.25) to[short,-*] (3.0,-6.25) coordinate (X4);
+\draw (X0) to[R,l=4 \,\textohm] (-1.5,2.0) ;
+\draw (X2) to[R,l=2 \,\textohm] (X1) ;
+\draw (X3) to[R,l=6 \,\textohm] (X2) ;
+\draw (X1) to[voltage source,v_=\ ,l=30 V] (-1.5,-6.25) ;
+\draw[->] 
+  ($(-1.5,-6.25)!0.65!(X1) + (-0.35,0)$) -- ($(-1.5,-6.25)!0.85!(X1)+ (-0.35,0)$)
+  node[midway,left] {\textit{i}}; 
+\draw (X3) to[R,l=1 \,\textohm] (7.5,-6.25) ;
+\draw (X2) to[R,l=3 \,\textohm] (X4) ;
+\draw (X2) to[current source,l=4 A] (X0) ;
+\draw (7.5,2.0) to[R,l=8 \,\textohm] (X0) ;
+\draw (X1) to[short,-] (-1.5,2.0) ;
+\draw (X3) to[short,-] (7.5,2.0) ;
+\draw (X4) to[short,-] (-1.5,-6.25) ;
+\draw (7.5,-6.25) to[short,-] (X4) ;
+
+\end{circuitikz}
+
+\caption{\phantom{Circuit with four ohm resistor connected to eight ohm resistor that is connected to four amp current source on top. The two ohm resistor is connected to four amp current source which is connected to six ohm resistor which is connected to a three ohm resistor. The thirty volt voltage source is connected to a two ohm resistor and a four ohm resistor. The two ohm resistor and a six ohm resistor is connected to a three ohm resistor. six ohm resistor is connected to a one ohm resistor.}}
+
+\end{figure}
+
+\begin{solutionblock}
+\begin{center}
+\ctikzset{tripoles/mos style/arrows} 
+\begin{circuitikz}[american, voltage shift=0.5,alt={Circuit with four ohm resistor connected to eight ohm resistor that is connected to four amp current source on top. The two ohm resistor is connected to four amp current source which is connected to six ohm resistor which is connected to a three ohm resistor. The thirty volt voltage source is connected to a two ohm resistor and a four ohm resistor. The two ohm resistor and a six ohm resistor is connected to a three ohm resistor. six ohm resistor is connected to a one ohm resistor.}] 
+ 
+\draw (3.0,2.0) to[short,-*] (3.0,2.0) coordinate (X0);
+\draw (-1.5,-1.75) to[short,-*] (-1.5,-1.75) coordinate (X1);
+\draw (3.0,-1.75) to[short,-*] (3.0,-1.75) coordinate (X2);
+\draw (7.5,-1.75) to[short,-*] (7.5,-1.75) coordinate (X3);
+\draw (3.0,-6.25) to[short,-*] (3.0,-6.25) coordinate (X4);
+\draw (X0) to[R,l=4 $\Omega$] (-1.5,2.0) ;
+\draw (X2) to[R,l=2 $\Omega$] (X1) ;
+\draw (X3) to[R,l=6 $\Omega$] (X2) ;
+\draw (X1) to[voltage source,v_=\ ,l=30 V] (-1.5,-6.25) ;
+\draw[->] 
+  ($(-1.5,-6.25)!0.65!(X1) + (-0.35,0)$) -- ($(-1.5,-6.25)!0.85!(X1)+ (-0.35,0)$)
+  node[midway,left] {$i$}; 
+\draw (X3) to[R,l=1 $\Omega$] (7.5,-6.25) ;
+\draw (X2) to[R,l=3$\Omega$] (X4) ;
+\draw (X2) to[current source,l=4 A] (X0) ;
+\draw (X0) node[above right=2pt] {Q};
+\draw (7.5,2.0) to[R,l=8 $\Omega$] (X0) ;
+\draw (X1) to[short,-] (-1.5,2.0) ;
+\draw (X3) to[short,-] (7.5,2.0) ;
+\draw (X4) to[short,-] (-1.5,-6.25) ;
+\draw (7.5,-6.25) to[short,-] (X4) ;
+
+\mesh{1.5}{-4}{0.65}{$i_1$}
+\mesh{6}{-4}{0.65}{$i_3$}
+\mesh{1.5}{0}{0.65}{$i_2$}
+\mesh{6}{0}{0.65}{$i_4$}
+\end{circuitikz}
+\end{center}
+We have no issue performing mesh analysis on $i_1$ and $i_3$, but we have two loops in the circuit ($i_2$ and $i_4$) that share a common current source so we have to perform supermesh analysis on $i_2$ and $i_4$.
+\begin{center}
+\begin{equation}
+i_1: 5i_1-2i_2-3i_3+0i_4=30
+\end{equation}
+\begin{equation}
+i_3: -3i_1+0i_2+10i_3-6i_4=0   
+\end{equation}
+
+\end{center}
+\vspace{1em}
+\begin{center}
+\ctikzset{tripoles/mos style/arrows} 
+\begin{circuitikz}[american, voltage shift=0.5,alt={Circuit with four ohm resistor connected to eight ohm resistor that is connected to four amp current source on top. The two ohm resistor is connected to four amp current source which is connected to six ohm resistor which is connected to a three ohm resistor. The thirty volt voltage source is connected to a two ohm resistor and a four ohm resistor. The two ohm resistor and a six ohm resistor is connected to a three ohm resistor. six ohm resistor is connected to a one ohm resistor.}] 
+ 
+\draw (3.0,2.0) to[short,-*] (3.0,2.0) coordinate (X0);
+\draw (-1.5,-1.75) to[short,-*] (-1.5,-1.75) coordinate (X1);
+\draw (3.0,-1.75) to[short,-*] (3.0,-1.75) coordinate (X2);
+\draw (7.5,-1.75) to[short,-*] (7.5,-1.75) coordinate (X3);
+\draw (3.0,-6.25) to[short,-*] (3.0,-6.25) coordinate (X4);
+\draw (X0) to[R,l=4 $\Omega$] (-1.5,2.0) ;
+\draw (X2) to[R,l=2 $\Omega$] (X1) ;
+\draw (X3) to[R,l=6 $\Omega$] (X2) ;
+\draw (X2) to[] (X0) ;
+\draw (X1) to[voltage source,v_=\ ,l=30 V] (-1.5,-6.25) ;
+\draw[->] 
+  ($(-1.5,-6.25)!0.65!(X1) + (-0.35,0)$) -- ($(-1.5,-6.25)!0.85!(X1)+ (-0.35,0)$)
+  node[midway,left] {$i$}; 
+\draw (X3) to[R,l=1 $\Omega$] (7.5,-6.25) ;
+\draw (X2) to[R,l=3$\Omega$] (X4) ;
+
+\draw (X0) node[above right=2pt] {Q};
+\draw (7.5,2.0) to[R,l=8 $\Omega$] (X0) ;
+\draw (X1) to[short,-] (-1.5,2.0) ;
+\draw (X3) to[short,-] (7.5,2.0) ;
+\draw (X4) to[short,-] (-1.5,-6.25) ;
+\draw (7.5,-6.25) to[short,-] (X4) ;
+
+\mesh{1.5}{-4}{0.65}{$i_1$}
+\mesh{6}{-4}{0.65}{$i_3$}
+\mesh{1.5}{0}{0.65}{$i_2$}
+\mesh{6}{0}{0.65}{$i_4$}
+\end{circuitikz}
+\end{center}
+To handle our supermesh, we remove the element(s) in the branch of the supermesh and combine the KVL equations of $i_2$ and $i_4$ (the mesh currents inside the supermesh). In addition to this, we perform KCL on one of the nodes connected to the supermesh branch. We choose to leave the wire there in the figure to help visualize the KVL path.
+\begin{center}
+\begin{equation}
+\text{Supermesh KVL: } -2i_1+6i_2-6i_3+14i_4=0 
+\end{equation}
+\vspace{1em}
+\end{center}
+\begin{center}
+
+\begin{circuitikz}[american, voltage shift=0.5,alt={Circuit with four ohm resistor connected to eight ohm resistor that is connected to four amp current source on top. The two ohm resistor is connected to four amp current source which is connected to six ohm resistor which is connected to a three ohm resistor. The thirty volt voltage source is connected to a two ohm resistor and a four ohm resistor. The two ohm resistor and a six ohm resistor is connected to a three ohm resistor. six ohm resistor is connected to a one ohm resistor.}] 
+ 
+\draw (3.0,2.0) to[short,-*] (3.0,2.0) coordinate (X0);
+\draw (-1.5,-1.75) to[short,-*] (-1.5,-1.75) coordinate (X1);
+\draw (3.0,-1.75) to[short,-*] (3.0,-1.75) coordinate (X2);
+\draw (7.5,-1.75) to[short,-*] (7.5,-1.75) coordinate (X3);
+\draw (3.0,-6.25) to[short,-*] (3.0,-6.25) coordinate (X4);
+\draw (X0) to[R,l=4 $\Omega$] (-1.5,2.0) ;
+\draw (X2) to[R,l=2 $\Omega$] (X1) ;
+\draw (X3) to[R,l=6 $\Omega$] (X2) ;
+\draw (X1) to[voltage source,v_=\ ,l=30 V] (-1.5,-6.25) ;
+\draw[->] 
+  ($(-1.5,-6.25)!0.65!(X1) + (-0.35,0)$) -- ($(-1.5,-6.25)!0.85!(X1)+ (-0.35,0)$)
+  node[midway,left] {$i$}; 
+\draw (X3) to[R,l=1 $\Omega$] (7.5,-6.25) ;
+\draw (X2) to[R,l=3$\Omega$] (X4) ;
+\draw (X2) to[current source,l=4 A] (X0) ;
+\draw (X0) node[above right=2pt] {Q};
+\draw (7.5,2.0) to[R,l=8 $\Omega$] (X0) ;
+\draw (X1) to[short,-] (-1.5,2.0) ;
+\draw (X3) to[short,-] (7.5,2.0) ;
+\draw (X4) to[short,-] (-1.5,-6.25) ;
+\draw (7.5,-6.25) to[short,-] (X4) ;
+
+\mesh{1.5}{-4}{0.65}{$i_1$}
+\mesh{6}{-4}{0.65}{$i_3$}
+\mesh{1.5}{0}{0.65}{$i_2$}
+\mesh{6}{0}{0.65}{$i_4$}
+\end{circuitikz}
+\end{center}
+Performing KCL on node Q. We chose Q to be the node the supermesh current source enters to make our KCL equation easier to obtain. 
+\begin{center}
+$$Q: i_2 -i_4 + 4 = 0  $$
+\begin{equation}
+\Rightarrow 0i_1 + i_2 +0i_3 -i_4=-4
+\end{equation}
+\end{center}
+Combining 15, 16, 17, \& into a matrix
+\begin{center}
+\[
+\begin{bmatrix}
+5 & -2 & -3 & 0  \\ 
+-3 & 0 & 10 & -6  \\
+-2 & 6 & -6 & 14  \\
+0 & 1 & 0 & -1 
+\end{bmatrix}\begin{bmatrix}
+    i_1 \\ i_2 \\ i_3 \\ i_4 
+\end{bmatrix}=\begin{bmatrix}
+    30 \\ 0 \\ 0 \\ -4
+\end{bmatrix}
+\]
+\end{center}
+\begin{taggedcode}
+A = [5 -2 -3 0; -3 0 10 -6; -2 6 -6 14; 0 1 0 -1 ];
+B = [30 ; 0 ; 0 ; -4];
+
+Currents = A \ B
+
+Output :
+Currents =
+
+    8.5606
+   -0.5530
+    4.6364
+    3.4470
+\end{taggedcode}
+We see that $i_1=8.56$A = $i$
+\begin{center}
+    $$i = 8.56 \text{A}$$
+\end{center}
+\end{solutionblock}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% Start of Problem 6
+\newpage
+\problem[In the circuit below, find the current \textit{i}\textsubscript{o} flowing through the 90 \,\textohm\, resistor.]
+\vspace{2em}
+
+\begin{figure}[H]
+\centering
+
+\begin{circuitikz}[american, voltage shift=0.5,alt={Circuit with 5 volt voltage source in series with another 5 V voltage source with opposite polarity. The 5 volt source with regular polarity connected to a 10 ohm resistor at top that is in parallel with both voltage sources parallel to a 15 ohm resistor and connected to a 90 ohm resistor as well that is in parallel with everything. This is a parallel circuit and the ground is at the bottom.}] 
+ 
+\draw (6.0,-0.5) to[short,-*] (6.0,-0.5) coordinate (X0);
+\draw (8.75,-0.5) to[short,-*] (8.75,-0.5) coordinate (X1);
+\draw (4.25,-5.75) to[short,-*] (4.25,-5.75) coordinate (X2);
+\draw (6.0,-5.75) to[short,-*] (6.0,-5.75) coordinate (X3);
+\draw (8.75,-5.75) to[short,-*] (8.75,-5.75) coordinate (X4);
+\draw (4.25,-6.5) node[ground] {} ;
+\draw[->] 
+  ($(X1)!0.25!(14.5,-0.5) + (0,0.35)$) -- ($(X1)!0.45!(14.5,-0.5)+ (0,0.35)$)
+  node[midway,above] {\textit{i}\textsubscript{o}}; 
+\draw (1.75,-0.5) to[voltage source,v_=\ ,l=5 V] (1.75,-3.0) ;
+\draw (X0) to[R,l=10 \,\textohm] (X3) ;
+\draw (1.75,-5.75) to[voltage source,v_=\ ,l= 5 V] (1.75,-3.0) ;
+\draw (X1) to[R,l=15 \,\textohm] (X4) ;
+\draw (14.5,-0.5) to[R,l=90 \,\textohm] (X1) ;
+\draw (X0) to[short,-] (1.75,-0.5) ;
+\draw (X1) to[short,-] (X0) ;
+\draw (X2) to[short,-] (1.75,-5.75) ;
+\draw (X3) to[short,-] (X2) ;
+\draw (X4) to[short,-] (X3) ;
+\draw (14.5,-5.75) to[short,-] (14.5,-0.5) ;
+\draw (14.5,-5.75) to[short,-] (X4) ;
+\draw (4.25,-6.5) to[short,-] (X2) ;
+
+\end{circuitikz}   
+
+\caption{\phantom{Circuit with 5 volt voltage source in series with another 5 V voltage source with opposite polarity. The 5 volt source with regular polarity connected to a 10 ohm resistor at top that is in parallel with both voltage sources parallel to a 15 ohm resistor and connected to a 90 ohm resistor as well that is in parallel with everything. This is a parallel circuit and the ground is at the bottom.}}
+
+
+\end{figure}
+
+\begin{solutionblock}
+There is no current flowing through the 90 ohm resistor nor the entire circuit because the source voltage is 0 V. Looking at the two voltage sources in this circuit, we see they're connected in series with opposite polarities, and voltages in series add together, so the voltages summed together ($-5$ V + $5$ V) makes 0 V.
+\end{solutionblock}
+\newpage
+\problem[Find \textit{v}\textsubscript{o} and \textit{i}\textsubscript{o} in the circuit using superposition.]
+\vspace{2em}
+
+\begin{figure}[H]
+
+\centering
+
+
+
+\begin{circuitikz}[american, voltage shift=0.5,alt={Circuit 6 amp current source parallel to 40 ohm resistor and unknown i not going into a 10 ohm resistor that is connected to a node between the previous components mentioned. 20 ohm resistor is to the right of the 10 ohm resistor and is connected to a node that connects the 10 ohm resistor with a controlled current source 4 times i not. There is a 30 V voltage source with negative polarity connected to the 20 ohm resistor.}]
+ 
+\draw (2.25,-3.25) to[short,-*] (2.25,-3.25) coordinate (X0);
+\draw (6.0,-3.25) to[short,-*] (6.0,-3.25) coordinate (X1);
+\draw (2.25,-7.75) to[short,-*] (2.25,-7.75) coordinate (X2);
+\draw (6.0,-7.75) to[short,-*] (6.0,-7.75) coordinate (X3);
+\draw (X0) to[] (-1.75,-3.25) ;
+\draw[->] 
+  ($(X0)!0.05!(X1)+ (0,0.35)$) -- ($(X0)!0.25!(X1)+ (0,0.35)$)
+  node[midway,above] {\textit{i}\textsubscript{o}}; 
+\draw (X0) to[R,l=10 \,\textohm,v=\textit{v}\textsubscript{o}] (X1) ;
+\draw (X0) to[R,l=40 \,\textohm] (X2) ;
+\draw (-1.75,-7.75) to[current source,l=6 A] (-1.75,-3.25) ;
+\draw (X3) to[american controlled current source,l=4\textit{i}\textsubscript{o}] (X1) ;
+\draw (9.75,-3.25) to[R,l=20 \,\textohm] (X1) ;
+\draw (9.75,-7.75) to[voltage source,v_=\ ,l=30 V] (9.75,-3.25) ;
+\draw (X2) to[short,-] (-1.75,-7.75) ;
+\draw (X3) to[short,-] (X2) ;
+\draw (9.75,-7.75) to[short,-] (X3) ;
+
+\end{circuitikz}
+
+\caption{\phantom{Circuit 6 amp current source parallel to 40 ohm resistor and unknown i not going into a 10 ohm resistor that is connected to a node between the previous components mentioned. 20 ohm resistor is to the right of the 10 ohm resistor and is connected to a node that connects the 10 ohm resistor with a controlled current source 4 times i not. There is a 30 V voltage source with negative polarity connected to the 20 ohm resistor.}}
+
+
+\end{figure}
+
+\begin{solutionblock}
+Independent current sources = open circuit. Independent voltage sources = short circuit. Keep one source on for analysis at a time and add the contributions together. Dependent sources are left untouched.
+\vspace{1em}
+Turning off the 6 A current source: \\
+\begin{center}
+
+\vspace{1em}
+\ctikzset{tripoles/mos style/arrows} 
+\begin{circuitikz}[american, voltage shift=0.5,alt={Circuit without 6 amp current source parallel to 40 ohm resistor and unknown i not going into a 10 ohm resistor that is connected to a node between the previous components mentioned. 20 ohm resistor is to the right of the 10 ohm resistor and is connected to a node that connects the 10 ohm resistor with a controlled current source 4 times i not. There is a 30 V voltage source with negative polarity connected to the 20 ohm resistor.}] 
+ 
+\draw (2.25,-3.25) to[short,-*] (2.25,-3.25) coordinate (X0);
+\draw (6.0,-3.25) to[short,-*] (6.0,-3.25) coordinate (X1);
+\draw (2.25,-7.75) to[short,-*] (2.25,-7.75) coordinate (X2);
+\draw (6.0,-7.75) to[short,-*] (6.0,-7.75) coordinate (X3);
+
+\draw[->] 
+  ($(X0)!0.1!(X1)+ (0,0.35)$) -- ($(X0)!0.3!(X1)+ (0,0.35)$)
+  node[midway,above] {\textit{i}\textsubscript{o}}; 
+\draw (X0) to[R,l=10 \,\textohm,v=\textit{v}\textsubscript{o}] (X1) ;
+\draw (X0) to[R,l=40 \,\textohm] (X2) ;
+
+\draw (X3) to[american controlled current source,l=4\textit{i}\textsubscript{o}] (X1) ;
+\draw (9.75,-3.25) to[R,l=20 \,\textohm] (X1) ;
+\draw (9.75,-7.75) to[voltage source,v_=\ ,l=30 V] (9.75,-3.25) ;
+
+\draw (X3) to[short,-] (X2) ;
+\draw (9.75,-7.75) to[short,-] (X3) ;
+\draw  (X1) node[above] {$V_2$};
+\draw  (X0) node[above] {$V_1$};
+\draw  (X3) node[ground] {};
+\end{circuitikz}
+
+\end{center}
+\vspace{1em}
+\begin{center}
+$$V_1: \frac{V_1}{40}+\underbrace{\frac{V_1-V_2}{10}}_{i_o}=0$$ 
+\vspace{1em}
+$$V_2: 5i_o=\frac{V_2+30}{20}$$
+\end{center}
+Solving $V_1$
+\begin{center}
+$$\Rightarrow V_1:40(\frac{V_1}{40}+\frac{V_1-V_2}{10}=0) \Rightarrow 5V_1-4V_2=0 $$     
+\end{center}
+
+\vspace{1em}
+\begin{equation}
+\Rightarrow V_1: 5V_1 -4V_2=0 
+\end{equation}
+Solving $V_2$ 
+\vspace{1em}
+\begin{center}
+$$\Rightarrow 20(5\frac{V_1-V_2}{10}=\frac{V_2+30}{20}) \Rightarrow 10V_1-10V_2=V_2+30 \Rightarrow 10V_1-11V_2=30$$ 
+\vspace{1em}
+\begin{equation}
+\Rightarrow 10V_1 -11V_2=30
+\end{equation}
+\end{center}
+\begin{center}
+    \[
+    \begin{bmatrix}
+        5 & -4 \\
+        10 & -11\\
+    \end{bmatrix}\begin{bmatrix}
+        V_1 \\ V_2
+    \end{bmatrix}=\begin{bmatrix}
+        0 \\ 30
+    \end{bmatrix}
+    \]
+\end{center}
+\begin{taggedcode}
+    
+
+A = [5 -4; 10 -11];
+B = [0; 30];
+
+Voltages = A \textbackslash B
+
+Output:
+Voltages =
+
+    -8
+    -10
+\end{taggedcode}
+$$i_o=\frac{V_1-V_2}{10}=\frac{-8+10}{10}=0.2\text{ A}$$ 
+\vspace{1em}
+$$v_o=V_1-V_2=-8+10=2\text{ V}$$ 
+Also, $$v_o=i_o\times10=2 \text{ V}$$
+\vspace{1em}
+Turning off the 30 V voltage source. 
+\begin{center}
+\ctikzset{tripoles/mos style/arrows} 
+\begin{circuitikz}[american, voltage shift=0.5,alt={Circuit with 6 amp current source parallel to 40 ohm resistor and unknown i not going into a 10 ohm resistor that is connected to a node between the previous components mentioned. 20 ohm resistor is to the right of the 10 ohm resistor and is connected to a node that connects the 10 ohm resistor with a controlled current source 4 times i not. There is no 30 V voltage source with negative polarity connected to the 20 ohm resistor this time.}][]
+ 
+\draw (2.25,-3.25) to[short,-*] (2.25,-3.25) coordinate (X0);
+\draw (6.0,-3.25) to[short,-*] (6.0,-3.25) coordinate (X1);
+\draw (2.25,-7.75) to[short,-*] (2.25,-7.75) coordinate (X2);
+\draw (6.0,-7.75) to[short,-*] (6.0,-7.75) coordinate (X3);
+\draw (X0) to[] (-1.75,-3.25) ;
+\draw[->] 
+  ($(X0)!0.1!(X1)+ (0,0.35)$) -- ($(X0)!0.3!(X1)+ (0,0.35)$)
+  node[midway,above] {\textit{i}\textsubscript{o}}; 
+\draw (X0) to[R,l=10 \,\textohm,v=\textit{v}\textsubscript{o}] (X1) ;
+\draw (X0) to[R,l_=40 \,\textohm] (X2) ;
+\draw (-1.75,-7.75) to[current source,l=6 A] (-1.75,-3.25) ;
+
+\draw (9.75,-3.25) to[R,l=20 \,\textohm] (X1) ;
+\draw (9.75,-7.75) to[short,-] (9.75,-3.25) ;
+\draw (X2) to[short,-] (-1.75,-7.75) ;
+\draw (X3) to[short,-] (X2) ;
+\draw (X3) to[american controlled current source,l=4\textit{i}\textsubscript{o}] (X1) ;
+\draw (9.75,-7.75) to[short,-] (X3) ;
+\draw  (X3) node[ground] {};
+\draw  (X1) node[above] {$V_2$};
+\draw  (X0) node[above] {$V_1$};
+\end{circuitikz}
+\end{center}
+\vspace{1em}
+\begin{center}
+$$V_1:\frac{V_1}{40}+\frac{V_1-V_2}{10}=6$$ 
+\vspace{1em}
+$$\Rightarrow 5V_1-4V_2=240$$
+\begin{equation}
+\Rightarrow V_1: 5V_1-4V_2=240
+\end{equation}
+\vspace{1em}
+$$V_2:5i_o=\frac{V_2}{20}$$
+\vspace{1em}
+$$\Rightarrow V_2:100i_o=V_2$$
+\vspace{1em}
+$$\Rightarrow 10V_1-10V_2=V_2$$
+\begin{equation}
+\Rightarrow V_2:10V_1-11V_2=0
+\end{equation}
+\end{center}
+\vspace{1em}
+\[
+\begin{bmatrix}
+5 & -4 \\
+10 & -11
+\end{bmatrix}\begin{bmatrix}
+V_1 \\ V_2
+\end{bmatrix}=\begin{bmatrix}
+240 \\
+0
+\end{bmatrix}
+\]
+\begin{taggedcode}
+A = [5 -4; 10 -11];
+B = [240; 0];
+
+Voltages = A \textbackslash B
+
+Output:
+Voltages =
+
+   176
+   160
+\end{taggedcode}
+\vspace{1em}
+$$v_o=V_1-V_2=176-160=16\text{ V}$$ 
+\vspace{1em}
+$$i_o=v_o/10=1.6 \text{ A}$$
+\vspace{1em}
+We see that
+\begin{center}
+\[
+i_o =\begin{cases}
+    0.2 \text{ A}, & 6 \text{ A off} \\
+    1.6 \text{ A}, & 30 \text{ V off}  
+\end{cases}
+\]
+\vspace{1em}
+\[
+v_o =\begin{cases}
+    2 \text{ V}, & 6 \text{ A off} \\
+    16 \text{ V}, & 30 \text{ V off}  
+\end{cases}
+\]
+
+\vspace{1em}
+
+\end{center}
+We sum the contributions from both sources 
+\vspace{1em}
+$$i_o=0.2+1.6=1.8  \text{ A}$$ 
+$$v_o =16+2=18 \text{ V}$$ 
+\vspace{3em}
+\begin{center}
+$v_o = 18 \text{ V, } i_o=1.8 \text{ A}$
+\end{center}
+\end{solutionblock}
+
+\end{document}
